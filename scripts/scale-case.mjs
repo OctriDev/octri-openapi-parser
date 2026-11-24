@@ -10,9 +10,7 @@ import {
 } from "./workloads.mjs";
 
 const config = JSON.parse(process.argv[2]);
-const require = createRequire(
-  new URL("../reference/typescript/package.json", import.meta.url),
-);
+const require = createRequire(import.meta.url);
 const Swagger = require("@apidevtools/swagger-parser");
 const workload =
   config.shape === "external"

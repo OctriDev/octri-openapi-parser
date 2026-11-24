@@ -1,7 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { delimiter, join, resolve } from "node:path";
-import { rustEnvironment } from "./toolchain.mjs";
 import { checkElfPermissions } from "./binding-elf.mjs";
 import {
   buildJniBridge,
@@ -27,25 +26,19 @@ const run = (command, args, options = {}) =>
       : args,
     { stdio: "inherit", ...options },
   );
-run(
-  "cargo",
-  [
-    "build",
-    "--release",
-    "--locked",
-    "-p",
-    "octri-parser-ffi",
-    "-p",
-    "octri-parser-sdk",
-    "--example",
-    "bindingcheck",
-  ],
-  { env: rustEnvironment() },
-);
+run("cargo", [
+  "build",
+  "--release",
+  "--locked",
+  "-p",
+  "octri-parser-ffi",
+  "-p",
+  "octri-parser-sdk",
+  "--example",
+  "bindingcheck",
+]);
 // A separate build is needed because --example selects examples, not cdylibs.
-run("cargo", ["build", "--release", "--locked", "-p", "octri-parser-ffi"], {
-  env: rustEnvironment(),
-});
+run("cargo", ["build", "--release", "--locked", "-p", "octri-parser-ffi"]);
 copyFileSync("bindings/c/include/octri_parser.h", "bindings/go/octri_parser.h");
 if (process.platform === "darwin")
   run("install_name_tool", ["-id", `@rpath/${libraryName}`, library]);

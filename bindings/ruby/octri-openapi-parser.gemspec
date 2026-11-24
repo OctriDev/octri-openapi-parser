@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = 'octri-openapi-parser'
-  spec.version = '0.1.2'
+  spec.version = '0.2.0'
   spec.summary = 'Ruby bindings for the Octri Rust OpenAPI parser'
   spec.description = 'Validate, parse, bundle and dereference Swagger 2.0 and OpenAPI 3.x documents ' \
                      'with the bundled Octri Rust parser.'

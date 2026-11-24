@@ -76,16 +76,7 @@ pub fn object(document: &serde_json::Value, uri: impl Into<String>) -> Result<In
             content: Some(content),
             generated: true,
         })
-        .map_err(|error| {
-            ParserError::new(
-                "INVALID_JSON",
-                error.to_string(),
-                Address {
-                    uri,
-                    pointer: String::new(),
-                },
-            )
-        })
+        .map_err(|error| ParserError::new("INVALID_JSON", error.to_string(), Address::root(uri)))
 }
 
 #[cfg(test)]

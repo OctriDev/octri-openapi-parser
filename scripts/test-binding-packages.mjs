@@ -263,9 +263,8 @@ try {
     'fn main()->Result<(),Box<dyn std::error::Error>>{let p=octri_parser_sdk::Parser::default();let r=p.validate(octri_parser_sdk::text(std::env::args().nth(1).ok_or("missing source")?,"memory://consumer/api.yaml"))?;assert!(r.valid);Ok(())}\n',
   );
   run(
-    process.execPath,
+    "cargo",
     [
-      resolve(root, "scripts/cargo.mjs"),
       "run",
       "--offline",
       "--manifest-path",

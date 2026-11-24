@@ -20,20 +20,14 @@ jobs:
         with:
           node-version: "24"
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            reference/typescript/package-lock.json
       - run: rustup show active-toolchain
       - run: npm ci
-      - run: npm ci --prefix reference/typescript
-      - run: npm run build --prefix reference/typescript
       - run: node scripts/verify-schemas.mjs
-      - run: node scripts/cargo.mjs fmt --all -- --check
-      - run: node scripts/cargo.mjs clippy --workspace --all-targets --locked -- -D warnings
-      - run: node scripts/cargo.mjs test --workspace --locked
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
       - run: npm run build:node
       - run: npm run test:node
-      - run: npm run test:parity
       - run: npm run test:swagger
       - run: npm run test:validation-contract
       - run: npm run test:concurrency
@@ -42,7 +36,7 @@ jobs:
       - run: npm run test:package
       - run: npm run format:check
       - run: npm audit
-      - run: node scripts/cargo.mjs build --release --locked -p octri-parser-cli
+      - run: cargo build --release --locked -p octri-parser-cli
       - run: npm run pack:release
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -80,8 +74,7 @@ jobs:
         with:
           node-version: "24"
       - run: npm ci
-      - run: npm ci --prefix reference/typescript
-      - run: node scripts/cargo.mjs build --release --locked -p octri-parser-cli
+      - run: cargo build --release --locked -p octri-parser-cli
       - run: npm run build:node
       - run: npm run test:public-corpus
   isolation:

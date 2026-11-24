@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.2.0
+
+- Removed the `maxDocuments`, `maxAliases` and `maxDiagnostics` limits. The
+  byte limits already bound source count, YAML alias expansion and diagnostic
+  volume. Requests that still send these fields fail with `INVALID_REQUEST`.
+- `maxNodes` now bounds only reference expansion (dereference graphs, bundles
+  and their export). Parsing no longer counts source nodes.
+- `maxDepth` has no 128 ceiling. Zero limits are no longer rejected up front;
+  they fail with the matching `LIMIT_*` diagnostic.
+- Removed the 4,000,000-token transport cap. Deep transport envelopes report
+  `LIMIT_DEPTH` instead of `LIMIT_TRANSPORT_STRUCTURE`, and source documents
+  are bounded by `maxDepth` alone.
+- Graph and bundle depth failures report `LIMIT_DEPTH` instead of
+  `LIMIT_OUTPUT_NODES`.
+- Object inputs in the JavaScript packages are bounded by bytes and depth; the
+  separate occurrence count is gone.
+- `Resolver` has one method: `read` returns `ResolvedSource` with the final
+  retrieval URI. `read_with_identity` is gone.
+- `wire::check_json_keys` is no longer public; `wire::decode_json` runs the same
+  check.
+- Removed `bundle_schema_sources` and `bundle_schema_registry_sources`; call
+  `bundle_schema_registry_with_dialects` with `SchemaRoot::from(address)`.
+- Removed the frozen TypeScript reference implementation and `test:parity`.
+  Swagger comparisons use `@apidevtools/swagger-parser` from the workspace.
+- Build scripts call `cargo` directly; `scripts/cargo.mjs` and its
+  `~/.cache/octri-rust` toolchain lookup are gone.
+
 ## 0.1.2
 
 - Published the language bindings: PyPI, RubyGems, Maven Central, pub.dev and

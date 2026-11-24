@@ -3,15 +3,17 @@ import { execFileSync } from "node:child_process";
 function node(...args) {
   execFileSync(process.execPath, args, { stdio: "inherit" });
 }
+function cargo(...args) {
+  execFileSync("cargo", args, { stdio: "inherit" });
+}
 function npm(...args) {
   const cli = process.env.npm_execpath;
   if (!cli) throw new Error("Run with npm run check:native");
   node(cli, ...args);
 }
 node("scripts/verify-schemas.mjs");
-node("scripts/cargo.mjs", "fmt", "--all", "--", "--check");
-node(
-  "scripts/cargo.mjs",
+cargo("fmt", "--all", "--", "--check");
+cargo(
   "clippy",
   "--workspace",
   "--all-targets",
@@ -20,12 +22,10 @@ node(
   "-D",
   "warnings",
 );
-node("scripts/cargo.mjs", "test", "--workspace", "--locked");
+cargo("test", "--workspace", "--locked");
 npm("run", "build:node");
 npm("run", "test:node");
-npm("run", "build", "--prefix", "reference/typescript");
 for (const check of [
-  "test:parity",
   "test:swagger",
   "test:validation-contract",
   "test:concurrency",

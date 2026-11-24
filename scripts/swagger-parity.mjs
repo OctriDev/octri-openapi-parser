@@ -3,9 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import P from "../packages/node/dist/index.js";
 
-const require = createRequire(
-  new URL("../reference/typescript/package.json", import.meta.url),
-);
+const require = createRequire(import.meta.url);
 const SwaggerParser = require("@apidevtools/swagger-parser");
 const version = require("@apidevtools/swagger-parser/package.json").version;
 assert.equal(

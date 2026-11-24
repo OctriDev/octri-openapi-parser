@@ -1,7 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { rustEnvironment } from "./toolchain.mjs";
 
-const env = rustEnvironment();
 execFileSync(
   "cargo",
   [
@@ -13,7 +11,7 @@ execFileSync(
     "--target",
     "wasm32-unknown-unknown",
   ],
-  { stdio: "inherit", env },
+  { stdio: "inherit" },
 );
 execFileSync(
   "wasm-bindgen",
@@ -26,5 +24,5 @@ execFileSync(
     "--out-name",
     "octri_parser",
   ],
-  { stdio: "inherit", env },
+  { stdio: "inherit" },
 );

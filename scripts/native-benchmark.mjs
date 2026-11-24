@@ -1,12 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { rustEnvironment } from "./toolchain.mjs";
 
-const env = rustEnvironment();
 execFileSync(
   "cargo",
   ["build", "--release", "--locked", "-p", "octri-parser-cli"],
-  { env, stdio: "inherit" },
+  { stdio: "inherit" },
 );
 const output = execFileSync(
   "cargo",
@@ -22,15 +20,13 @@ const output = execFileSync(
     process.argv[2] ?? "latest",
   ],
   {
-    env,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "inherit"],
     maxBuffer: 4 * 1024 * 1024,
   },
 );
 const report = JSON.parse(output);
-report.rustc = execFileSync(env.RUSTC ?? "rustc", ["--version"], {
-  env,
+report.rustc = execFileSync("rustc", ["--version"], {
   encoding: "utf8",
 }).trim();
 mkdirSync("artifacts", { recursive: true });

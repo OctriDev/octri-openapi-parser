@@ -3,18 +3,16 @@ import { numberToken } from "./numbers.mjs";
 function bindingError(code, message) {
   return Object.assign(new TypeError(message), { code });
 }
-/** Validate caller-owned objects before JSON transport. Traversal limits apply
- * to occurrences, so shared-subtree expansion cannot bypass the byte/node caps. */
+/** Validate caller-owned objects before JSON transport. Bytes are charged per
+ * occurrence, so shared-subtree expansion cannot bypass the byte cap. */
 // Ordinary ASCII needs neither escaping nor UTF-8 expansion.
 const needsStringCounting = /["\\\u0000-\u001f\u0080-\uffff]/;
 export function encodeInput(value, limits = {}, space) {
   const checkedPrototypes = new Set();
   rejectInheritedHook({}, checkedPrototypes);
   const maxBytes = limits.maxDocumentBytes ?? 16 * 1024 * 1024;
-  const maxNodes = limits.maxNodes ?? 1_000_000;
-  const maxDepth = Math.min(limits.maxDepth ?? 128, 256);
+  const maxDepth = limits.maxDepth ?? 128;
   const active = new Set();
-  let nodes = 0;
   let bytes = 0;
   function charge(count) {
     bytes += count;
@@ -67,11 +65,6 @@ export function encodeInput(value, limits = {}, space) {
     charge(size);
   }
   function check(value, depth) {
-    if (++nodes > maxNodes)
-      throw bindingError(
-        "LIMIT_NODES",
-        "Object input exceeds occurrence limit",
-      );
     if (depth > maxDepth)
       throw bindingError("LIMIT_DEPTH", "Object input exceeds nesting limit");
     if (value === null) {

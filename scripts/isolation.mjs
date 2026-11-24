@@ -121,13 +121,6 @@ container("deep-json", "[".repeat(129) + "0" + "]".repeat(129), [
   "memory://isolated/input.json",
 ]);
 assert(results.at(-1).codes.includes("LIMIT_DEPTH"));
-container("deep-transport", "[".repeat(512) + "0" + "]".repeat(512), [
-  "analyze",
-  "-",
-  "--base-uri",
-  "memory://isolated/input.json",
-]);
-assert(results.at(-1).codes.includes("LIMIT_TRANSPORT_STRUCTURE"));
 container("duplicate-json", '{"openapi":"3.1.2","openapi":"3.1.2"}', [
   "analyze",
   "-",

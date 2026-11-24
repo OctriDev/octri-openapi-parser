@@ -5,7 +5,7 @@ use octri_parser::{Address, Limits, ParserError, Request, wire};
 use serde::Deserialize;
 use std::{panic::catch_unwind, ptr, slice, str};
 
-const MAX_INPUT_BYTES: usize = 128 * 1024 * 1024;
+const MAX_INPUT_BYTES: usize = wire::MAX_REQUEST_BYTES;
 
 /// Opaque allocation. Hosts must use the accessor and release functions.
 #[derive(Debug)]
@@ -81,10 +81,7 @@ pub fn dispatch(input: &[u8]) -> String {
             format,
             limits,
             ..
-        } => match serde_json::to_string(&limits) {
-            Ok(limits) => wire::serialize_document(&document, &format, &limits),
-            Err(failure) => error("INVALID_OPTIONS", failure.to_string()),
-        },
+        } => wire::encode(wire::serialize_with(&document, &format, &limits)),
     }
 }
 

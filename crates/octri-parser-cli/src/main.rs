@@ -1,5 +1,7 @@
 use clap::{Parser, ValueEnum};
-use octri_parser::{Address, CircularPolicy, Input, Operation, Options, ParserError, Request};
+use octri_parser::{
+    Address, CircularPolicy, Input, Limits, Operation, Options, ParserError, Request,
+};
 use std::{
     fs::OpenOptions,
     io::{self, Read, Write},
@@ -42,22 +44,16 @@ struct Args {
     file_root: Option<String>,
     #[arg(long, value_enum, default_value = "preserve")]
     circular: Circular,
-    #[arg(long, default_value_t = 16 * 1024 * 1024)]
+    #[arg(long, default_value_t = Limits::default().max_document_bytes)]
     max_document_bytes: usize,
-    #[arg(long, default_value_t = 64 * 1024 * 1024)]
+    #[arg(long, default_value_t = Limits::default().max_total_bytes)]
     max_total_bytes: usize,
-    #[arg(long, default_value_t = 128)]
-    max_documents: usize,
-    #[arg(long, default_value_t = 1_000_000)]
-    max_nodes: usize,
-    #[arg(long, default_value_t = 128)]
+    #[arg(long, default_value_t = Limits::default().max_depth)]
     max_depth: usize,
-    #[arg(long, default_value_t = 64)]
-    max_aliases: usize,
-    #[arg(long, default_value_t = 64 * 1024 * 1024)]
+    #[arg(long, default_value_t = Limits::default().max_nodes)]
+    max_nodes: usize,
+    #[arg(long, default_value_t = Limits::default().max_output_bytes)]
     max_output_bytes: usize,
-    #[arg(long, default_value_t = 1000)]
-    max_diagnostics: usize,
     #[arg(long, default_value_t = 15_000)]
     timeout_ms: u64,
     #[arg(long, default_value_t = 5)]
@@ -117,15 +113,12 @@ fn run(args: &Args) -> Result<bool, ParserError> {
     options.resolve.allow_hosts = args.allow_host.clone();
     options.resolve.allow_private = args.allow_private;
     options.resolve.file_root = args.file_root.clone();
-    options.limits = octri_parser::Limits {
+    options.limits = Limits {
         max_document_bytes: args.max_document_bytes,
         max_total_bytes: args.max_total_bytes,
-        max_documents: args.max_documents,
-        max_nodes: args.max_nodes,
         max_depth: args.max_depth,
-        max_aliases: args.max_aliases,
+        max_nodes: args.max_nodes,
         max_output_bytes: args.max_output_bytes,
-        max_diagnostics: args.max_diagnostics,
     };
     options.resolve.timeout_ms = args.timeout_ms;
     options.resolve.max_redirects = args.max_redirects;
