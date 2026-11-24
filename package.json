@@ -1,6 +1,6 @@
 {
   "name": "octri-openapi-parser-workspace",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -12,7 +12,6 @@
     "build:wasm": "node scripts/build-wasm.mjs && node scripts/build-js.mjs",
     "test:node": "node --test packages/node/test.mjs",
     "test:browser": "node scripts/browser-test.mjs",
-    "test:parity": "node scripts/parity.mjs",
     "format": "prettier --write packages scripts *.json *.md",
     "format:check": "prettier --check packages scripts *.json *.md",
     "test:package": "node scripts/package-smoke.mjs",
@@ -37,6 +36,7 @@
     "verify:schemas": "node scripts/verify-schemas.mjs"
   },
   "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0",
     "@types/node": "^22.19.0",
     "playwright": "^1.58.0",
     "prettier": "^3.9.0",

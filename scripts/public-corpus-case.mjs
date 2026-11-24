@@ -23,9 +23,7 @@ try {
       errors: [],
     };
   } else {
-    const require = createRequire(
-      new URL("../reference/typescript/package.json", import.meta.url),
-    );
+    const require = createRequire(import.meta.url);
     const Swagger = require("@apidevtools/swagger-parser");
     const uri = rootUri;
     await Swagger.validate(uri, {

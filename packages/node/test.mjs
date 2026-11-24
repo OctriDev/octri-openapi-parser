@@ -479,8 +479,11 @@ test("object preflight bounds shared expansion and rejects hidden toJSON executi
   let shared = { value: "x" };
   for (let i = 0; i < 10; i++) shared = { a: shared, b: shared };
   await assert.rejects(
-    P.parse({ ...api(), "x-data": shared }, { limits: { maxNodes: 100 } }),
-    code("LIMIT_NODES"),
+    P.parse(
+      { ...api(), "x-data": shared },
+      { limits: { maxDocumentBytes: 1000 } },
+    ),
+    code("LIMIT_DOCUMENT_BYTES"),
   );
   await assert.rejects(
     P.parse({ ...api(), "x-data": Array(2) }),

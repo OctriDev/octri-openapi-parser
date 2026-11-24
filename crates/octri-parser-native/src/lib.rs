@@ -62,16 +62,7 @@ pub fn normalize_uri(input: &str) -> Result<Url> {
 }
 
 impl Resolver for NativeResolver {
-    fn read(&mut self, uri: &str, context: ReadContext<'_>) -> Result<String> {
-        self.read_with_identity(uri, context)
-            .map(|source| source.content)
-    }
-
-    fn read_with_identity(
-        &mut self,
-        uri: &str,
-        context: ReadContext<'_>,
-    ) -> Result<ResolvedSource> {
+    fn read(&mut self, uri: &str, context: ReadContext<'_>) -> Result<ResolvedSource> {
         let url = Url::parse(uri).map_err(|e| failure("INVALID_URI", e.to_string(), uri))?;
         match url.scheme() {
             "file" => {
@@ -368,14 +359,7 @@ fn public_v4(address: Ipv4Addr) -> bool {
         .any(|(base, bits)| value >> (32 - bits) == base >> (32 - bits))
 }
 fn failure(code: &str, message: impl Into<String>, uri: &str) -> ParserError {
-    ParserError::new(
-        code,
-        message,
-        Address {
-            uri: uri.into(),
-            pointer: String::new(),
-        },
-    )
+    ParserError::new(code, message, Address::root(uri))
 }
 
 #[cfg(test)]

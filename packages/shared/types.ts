@@ -28,12 +28,9 @@ export interface Diagnostic {
 export interface Limits {
   maxDocumentBytes?: number;
   maxTotalBytes?: number;
-  maxDocuments?: number;
-  maxNodes?: number;
   maxDepth?: number;
-  maxAliases?: number;
+  maxNodes?: number;
   maxOutputBytes?: number;
-  maxDiagnostics?: number;
 }
 export interface Options {
   rootFormat?: "auto" | "json" | "yaml";

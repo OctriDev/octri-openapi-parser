@@ -1,4 +1,3 @@
-reference/typescript/
 packages/dist/
 packages/*/dist/
 packages/browser/pkg/

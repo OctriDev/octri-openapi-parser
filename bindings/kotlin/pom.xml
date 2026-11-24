@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>dev.octri</groupId>
   <artifactId>openapi-parser-kotlin</artifactId>
-  <version>0.1.2</version>
+  <version>0.2.0</version>
   <name>Octri OpenAPI Parser for Kotlin</name>
   <description>Kotlin facade for Octri's Rust OpenAPI parser; the native library ships in dev.octri:openapi-parser.</description>
   <url>https://github.com/octridev/octri-openapi-parser</url>
@@ -32,7 +32,7 @@
     <dependency>
       <groupId>dev.octri</groupId>
       <artifactId>openapi-parser</artifactId>
-      <version>0.1.2</version>
+      <version>0.2.0</version>
     </dependency>
     <dependency>
       <groupId>org.jetbrains.kotlin</groupId>

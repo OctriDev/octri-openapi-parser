@@ -9,9 +9,7 @@ COPY package.json package-lock.json ./
 COPY packages/node/package.json packages/node/package.json
 COPY packages/browser/package.json packages/browser/package.json
 RUN npm ci --ignore-scripts
-COPY reference/typescript/package.json reference/typescript/package-lock.json reference/typescript/
-RUN npm ci --prefix reference/typescript --ignore-scripts
 COPY . .
-RUN node scripts/cargo.mjs build --release --locked -p octri-parser-cli \
+RUN cargo build --release --locked -p octri-parser-cli \
     && npm run check:native
 CMD ["target/release/octri-openapi", "--help"]

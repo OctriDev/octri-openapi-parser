@@ -5,12 +5,8 @@ import { resolve } from "node:path";
 import { createRequire } from "node:module";
 import { performance } from "node:perf_hooks";
 
-const require = createRequire(
-  new URL("../reference/typescript/package.json", import.meta.url),
-);
+const require = createRequire(import.meta.url);
 const Swagger = require("@apidevtools/swagger-parser");
-const { default: Reference } =
-  await import("../reference/typescript/dist/index.js");
 const paths = process.argv.slice(2);
 if (!paths.length)
   throw new Error("Usage: node scripts/corpus.mjs path/to/spec [more paths]");
@@ -42,15 +38,6 @@ for (const file of paths) {
     throw new Error(`${path}: CLI failed: ${processResult.stderr}`);
   }
   const nativeMs = performance.now() - start;
-  const reference = await Reference.analyze(path, {
-    limits: {
-      maxDocumentBytes: 20971520,
-      maxTotalBytes: 67108864,
-      maxNodes: 2000000,
-      maxOutputBytes: 104857600,
-      timeoutMs: 120000,
-    },
-  });
   let swaggerValid = true;
   let swaggerError;
   try {
@@ -63,7 +50,6 @@ for (const file of paths) {
     file: path,
     bytes: statSync(path).size,
     nativeValid: native.valid,
-    referenceValid: reference.valid,
     swaggerValid,
     nativeMs: Number(nativeMs.toFixed(2)),
     statistics: native.statistics,
@@ -78,7 +64,6 @@ for (const file of paths) {
   console.log(
     JSON.stringify({ ...row, diagnostics: row.diagnostics.slice(0, 3) }),
   );
-  assert.equal(native.valid, reference.valid, `${path}: Rust and TS disagree`);
   assert.equal(native.valid, true, `${path}: selected valid corpus must pass`);
   if (native.dialect !== "openapi3.2")
     assert.equal(swaggerValid, true, `${path}: Swagger parity corpus failed`);

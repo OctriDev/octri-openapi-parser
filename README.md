@@ -56,20 +56,18 @@ cargo install wasm-bindgen-cli --version 0.2.129 --locked
 npm ci
 npm run build:node
 npm run build:wasm
-node scripts/cargo.mjs test --workspace
+cargo test --workspace
 npm run test:node
 npx playwright install chromium
 npm run test:browser
 ```
 
-`node scripts/cargo.mjs` uses standard rustup or an optional isolated Rust
-toolchain cache without modifying shell profiles.
 The lockfiles and `rust-toolchain.toml` pin reproducible development inputs.
 
 ## Native CLI
 
 ```sh
-node scripts/cargo.mjs build --release -p octri-parser-cli
+cargo build --release -p octri-parser-cli
 ./target/release/octri-openapi analyze fixtures/pets.yaml
 ./target/release/octri-openapi bundle fixtures/pets.yaml --format yaml
 ./target/release/octri-openapi dereference fixtures/pets.yaml --circular ignore
@@ -143,14 +141,13 @@ Relative references and relative schema `$id` values then use the final retrieva
 URL. Original source bytes and authored identifiers remain unchanged. Source
 locations use final retrieval URLs; the reference registry accepts requested
 URLs as aliases, including pointer and anchor lookups. Alias cycles, fragments,
-conflicting resources and files keyed by an alias are rejected. Aliases are
-bounded by `maxDocuments` and grant no I/O authority. Relative option keys and
+conflicting resources and files keyed by an alias are rejected. Aliases grant
+no I/O authority. Relative option keys and
 alias values resolve against the supplied input URI; absolute URLs are preferred
 for host-fetched files.
 
 Native HTTP retrieval reports the final checked URL automatically. Custom Rust
-resolvers can override `Resolver::read_with_identity` and return `ResolvedSource`;
-existing resolvers implementing only `read` keep their original behavior. Rust
+resolvers return it as `ResolvedSource::retrieval_uri` from `Resolver::read`. Rust
 callers constructing `Options` or `ReferenceIndex` with struct literals must add
 the new `retrieval_aliases` field or use `..Default::default()`. JSON requests
 that omit it retain their prior behavior.
@@ -200,8 +197,8 @@ cycle-closing `$ref` objects for JSON export), and `error` (`CIRCULAR_REFERENCE`
 Graphs expose stable node IDs and source origins. Serialization enforces output
 limits and rejects unbounded cyclic expansion.
 
-Defaults: 16 MiB per document, 64 MiB total source, 128 documents, 1,000,000 nodes,
-depth 128, 64 aliases and 64 MiB serialized output. Native HTTP is opt-in, bounded
+Defaults: 16 MiB per document, 64 MiB total source, depth 128, and 1,000,000 nodes
+and 64 MiB for reference-expanded or serialized output. Native HTTP is opt-in, bounded
 by a 15-second retrieval deadline and five redirects. See [security](SECURITY.md)
 for filesystem and address restrictions.
 

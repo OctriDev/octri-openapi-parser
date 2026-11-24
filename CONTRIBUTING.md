@@ -19,24 +19,21 @@ compatibility changes in the pull request and public README.
 ## Checks
 
 ```sh
-node scripts/cargo.mjs fmt --all -- --check
-node scripts/cargo.mjs clippy --workspace --all-targets -- -D warnings
-node scripts/cargo.mjs test --workspace
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
 npm run build:node
 npm run build:wasm
 npm run test:node
-npm run test:parity
 npm run test:swagger
 npm run test:browser
 npm run format:check
 npm audit
 ```
 
-Build the independent development reference with `npm ci --prefix reference/typescript`
-and `npm run build --prefix reference/typescript` before running `test:parity`. The browser harness serves
-only a temporary loopback test server and closes its browser/server on completion.
-Set `OCTRI_BROWSER_CHANNEL=chrome` to use installed Chrome instead of Playwright's
-Chromium. Evidence is written under ignored `artifacts/`.
+The browser harness serves only a temporary loopback test server and closes its
+browser/server on completion. Set `OCTRI_BROWSER_CHANNEL=chrome` to use installed
+Chrome instead of Playwright's Chromium. Evidence is written under ignored `artifacts/`.
 
 Native language adapter changes also require the build, advisory audit, exact
 transport matrix and isolated package consumers in [bindings/README.md](bindings/README.md).

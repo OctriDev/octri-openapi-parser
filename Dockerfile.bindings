@@ -27,7 +27,7 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && unzip -q /tmp/kotlin.zip -d /opt && rm /tmp/kotlin.zip
 WORKDIR /parser
 COPY . .
-RUN npm ci --ignore-scripts && npm ci --prefix reference/typescript --ignore-scripts \
+RUN npm ci --ignore-scripts \
     && node scripts/build-bindings.mjs && node scripts/audit-bindings.mjs \
     && node scripts/test-bindings.mjs \
     && node scripts/pack-bindings.mjs && node scripts/test-binding-packages.mjs

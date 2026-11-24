@@ -2,9 +2,7 @@ import { performance } from "node:perf_hooks";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import P from "../packages/node/dist/index.js";
-const require = createRequire(
-  new URL("../reference/typescript/package.json", import.meta.url),
-);
+const require = createRequire(import.meta.url);
 const Swagger = require("@apidevtools/swagger-parser");
 const document = {
   openapi: "3.0.4",
