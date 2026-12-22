@@ -1,8 +1,10 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-const rootUri = "memory://public-corpus/openapi.json";
+import { basename } from "node:path";
 
 const [engine, filename] = process.argv.slice(2);
+// The parser reads a .json URI as strict JSON, so keep the file's extension.
+const rootUri = `memory://public-corpus/${basename(filename)}`;
 const text = readFileSync(filename, "utf8");
 let result;
 try {
