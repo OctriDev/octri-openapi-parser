@@ -46,10 +46,13 @@ fn prepare_request(mut request: Request) -> Result<Request> {
 }
 
 pub fn normalize_uri(input: &str) -> Result<Url> {
-    if let Ok(url) = Url::parse(input) {
+    let path = Path::new(input);
+    // Checked first: `C:\api.json` also parses as a URL whose scheme is `c`.
+    if !path.is_absolute()
+        && let Ok(url) = Url::parse(input)
+    {
         return Ok(url);
     }
-    let path = Path::new(input);
     let path = if path.is_absolute() {
         path.to_path_buf()
     } else {
