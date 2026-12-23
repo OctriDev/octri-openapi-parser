@@ -5,7 +5,7 @@ and OpenAPI 3.0, 3.1 and 3.2 documents with Octri's Rust parser.
 
 ```sh
 # Package.swift
-.package(url: "https://github.com/octridev/octri-openapi-parser-swift", from: "0.1.2")
+.package(url: "https://github.com/octridev/octri-openapi-parser-swift", from: "0.1.3")
 ```
 
 ```swift

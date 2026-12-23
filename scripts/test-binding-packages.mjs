@@ -254,6 +254,9 @@ try {
   // against the extracted source, not its original workspace path.
   const rustConsumer = join(directory, "rust-consumer");
   mkdirSync(join(rustConsumer, "src"), { recursive: true });
+  // Resolve to the locked versions: a fresh offline resolve fails once any of
+  // them is yanked.
+  copyFileSync(resolve(root, "Cargo.lock"), join(rustConsumer, "Cargo.lock"));
   writeFileSync(
     join(rustConsumer, "Cargo.toml"),
     `[package]\nname="binding-consumer"\nversion="0.0.0"\nedition="2024"\n[dependencies]\noctri-parser-sdk={path="${rust}/crates/octri-parser-sdk"}\n`,

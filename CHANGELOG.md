@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3
+
+- Fix fresh builds from crates.io, which stopped compiling when `serde_json`
+  1.0.157 removed a function that `jsonschema` 0.58.6 calls. `jsonschema` is now
+  0.65.0.
+- Update `serde_json` and `url` for RUSTSEC-2026-0592, -0649, -0650 and -0659.
+
 ## 0.1.2
 
 - Published the language bindings: PyPI, RubyGems, Maven Central, pub.dev and
