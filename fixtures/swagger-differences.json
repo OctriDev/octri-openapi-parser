@@ -28,10 +28,5 @@
     "rustValid": false,
     "swaggerValid": true,
     "reason": "Rust checks that each path template variable has a declared path parameter."
-  },
-  "security-role-names-3.0.4": {
-    "rustValid": false,
-    "swaggerValid": true,
-    "reason": "OpenAPI 3.0 requires an empty array for schemes other than oauth2 and openIdConnect; Swagger Parser does not check it."
   }
 }
