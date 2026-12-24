@@ -546,7 +546,10 @@ fn semantic(
                 }
                 if let Some(definition) = definition {
                     let scheme_type = definition.get("type").and_then(Value::as_str).unwrap_or("");
-                    if !matches!(scheme_type, "oauth2" | "openIdConnect")
+                    // OpenAPI 3.1 and later allow role names on schemes without
+                    // scopes; earlier versions require an empty array.
+                    if !matches!(session.dialect, Dialect::OpenApi31 | Dialect::OpenApi32)
+                        && !matches!(scheme_type, "oauth2" | "openIdConnect")
                         && scopes.as_array().is_some_and(|s| !s.is_empty())
                     {
                         diagnostics.push(error_at(

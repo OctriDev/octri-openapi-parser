@@ -576,6 +576,54 @@ fn referenced_oauth_security_scheme_is_resolved_before_scope_checks() {
 }
 
 #[test]
+fn security_role_names_follow_the_openapi_version() {
+    let codes = |version: &str, scheme: Value, requirement: Value| -> Vec<String> {
+        let mut document = json!({"info":{"title":"Pets","version":"1"},"paths":{"/pets":{"get":{"security":[requirement],"responses":{"200":{"description":"OK"}}}}}});
+        if version == "2.0" {
+            document["swagger"] = json!(version);
+            document["securityDefinitions"] = json!({"Token":scheme});
+        } else {
+            document["openapi"] = json!(version);
+            document["components"] = json!({"securitySchemes":{"Token":scheme}});
+        }
+        run(request(Operation::Analyze, document))
+            .diagnostics
+            .into_iter()
+            .map(|diagnostic| diagnostic.code)
+            .collect()
+    };
+    let bearer = json!({"type":"http","scheme":"bearer"});
+    let key = json!({"type":"apiKey","in":"header","name":"X-Key"});
+    let roles = json!({"Token":["pets:read"]});
+    // OpenAPI 3.1 and 3.2: "the array MAY contain a list of role names".
+    for version in ["3.1.0", "3.1.2", "3.2.0"] {
+        for scheme in [&bearer, &key, &json!({"type":"mutualTLS"})] {
+            let found = codes(version, scheme.clone(), roles.clone());
+            assert!(found.is_empty(), "{version} {scheme}: {found:?}");
+        }
+        assert_eq!(
+            codes(version, bearer.clone(), json!({"Missing":["pets:read"]})),
+            ["UNDEFINED_SECURITY_SCHEME"],
+            "{version}"
+        );
+    }
+    // Earlier versions require an empty array.
+    for (version, scheme) in [
+        ("2.0", &key),
+        ("3.0.0", &bearer),
+        ("3.0.4", &bearer),
+        ("3.0.4", &key),
+    ] {
+        assert_eq!(
+            codes(version, scheme.clone(), roles.clone()),
+            ["INVALID_SECURITY_SCOPES"],
+            "{version} {scheme}"
+        );
+        assert!(codes(version, scheme.clone(), json!({"Token":[]})).is_empty());
+    }
+}
+
+#[test]
 fn path_item_siblings_and_reference_annotations_keep_source_provenance() {
     let document = json!({"openapi":"3.1.2","info":{"title":"Pets","version":"1"},"paths":{"/pets":{"$ref":"path.json","post":{"operationId":"create","responses":{"200":{"$ref":"response.json","description":"Own description"}}}}}});
     let mut input = request(Operation::Analyze, document);

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased (release/0.1)
+
+- OpenAPI 3.1 and 3.2 documents may list role names on a security scheme that is
+  not `oauth2` or `openIdConnect`, as the specification allows. Strict validation
+  no longer reports `INVALID_SECURITY_SCOPES` for them. OpenAPI 3.0 and Swagger
+  2.0 still require an empty array.
+
 ## 0.1.3
 
 - Fix fresh builds from crates.io, which stopped compiling when `serde_json`

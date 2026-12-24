@@ -30,7 +30,8 @@ remain below.
 
 - Swagger 2.0 and OpenAPI 3.0, 3.1 and 3.2; strict JSON and YAML 1.2 loading.
 - Compatible validation by default; strict auditing adds external-target,
-  JSON Schema 2020-12 keyword, operation, parameter and security checks.
+  JSON Schema 2020-12 keyword, operation, parameter and security checks. Role
+  names on schemes without scopes are accepted from OpenAPI 3.1 on.
 - Local, external and virtual references; JSON Pointer escaping, encoded keys,
   schema resource IDs, anchors and dynamic-reference preservation.
 - Portable bundling, shared-reference graphs and explicit circular policies.
